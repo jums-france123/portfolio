@@ -33,6 +33,11 @@
                 <span>Youtube</span>
             </a>
 
+            <a href="https://github.com/jums-france123" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">
+                <i class="fa-brands fa-github"></i>
+                <span>GitHub</span>
+            </a>
+
             <a href="https://mail.google.com/mail/?view=cm&fs=1&to=jumawan.francispaul.morante@gmail.com" target="_blank" rel="noopener noreferrer">
                 <i class="fa-solid fa-envelope"></i>
                 <span>Send Email</span>
@@ -160,5 +165,28 @@
             </div>
         </section>
     </main>
+    <button class="back-to-top" type="button" aria-label="Back to top" title="Back to top">
+        <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+    </button>
+
+    <script>
+        (() => {
+            const button = document.querySelector('.back-to-top');
+            const hero = document.querySelector('.hero-section');
+
+            const updateButtonVisibility = () => {
+                const heroBottom = hero.getBoundingClientRect().bottom;
+                button.classList.toggle('is-visible', heroBottom < 0);
+            };
+
+            window.addEventListener('scroll', updateButtonVisibility, { passive: true });
+            window.addEventListener('resize', updateButtonVisibility);
+            updateButtonVisibility();
+
+            button.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        })();
+    </script>
 </body>
 </html>
